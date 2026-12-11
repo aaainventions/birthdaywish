@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umar's Surprise</title>
+
+<style>
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+    min-height:100vh;
+    overflow:hidden;
+    background:#10101b;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+.screen {
+    min-height:100vh;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    animation:appear .6s ease;
+}
+
+.screen.active {display:flex}
+
+@keyframes appear {
+    from {opacity:0;transform:scale(.9)}
+    to {opacity:1;transform:scale(1)}
+}
+
+h1 {
+    font-size:clamp(40px,9vw,80px);
+    margin-bottom:35px;
+    color:#ffd18a;
+}
+
+button {
+    background:#ffd18a;
+    color:#24160d;
+    border:0;
+    border-radius:50px;
+    padding:18px 55px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 8px 30px #ffd18a30;
+    transition:.25s;
+}
+
+button:hover {
+    transform:scale(1.08);
+}
+
+.gift {
+    font-size:110px;
+    margin-bottom:30px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {transform:translateY(-15px) rotate(5deg)}
+}
+
+.cake {
+    font-size:120px;
+    margin-bottom:30px;
+    cursor:pointer;
+    animation:bounce 2s infinite;
+}
+
+.final {
+    background:
+      radial-gradient(circle,#57364a,#15101d 75%);
+}
+
+.final h1 {
+    font-size:clamp(45px,10vw,95px);
+    animation:glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow:0 0 10px #ffcb83}
+    to {text-shadow:0 0 45px #ffcb83,0 0 80px #ff8c5a}
+}
+
+.final .name {
+    font-size:clamp(65px,14vw,130px);
+    color:white;
+    font-weight:900;
+}
+
+.balloon {
+    position:fixed;
+    bottom:-120px;
+    width:45px;
+    height:60px;
+    border-radius:50%;
+    animation:fly 7s linear forwards;
+    z-index:5;
+    pointer-events:none;
+}
+
+.balloon:after {
+    content:"";
+    position:absolute;
+    top:60px;
+    left:22px;
+    height:70px;
+    border-left:1px solid white;
+}
+
+@keyframes fly {
+    to {transform:translateY(-120vh) rotate(20deg)}
+}
+
+.confetti {
+    position:fixed;
+    top:-20px;
+    width:9px;
+    height:14px;
+    animation:fall 4s linear forwards;
+    z-index:10;
+    pointer-events:none;
+}
+
+@keyframes fall {
+    to {transform:translateY(110vh) rotate(900deg)}
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="screen active" id="s0">
+    <div class="gift">🎁</div>
+    <button onclick="go(1)">OPEN</button>
+</section>
+
+<section class="screen" id="s1">
+    <div class="gift">📦</div>
+    <button onclick="go(2)">OPEN</button>
+</section>
+
+<section class="screen" id="s2">
+    <div class="gift">🎁</div>
+    <button onclick="go(3)">OPEN</button>
+</section>
+
+<section class="screen" id="s3">
+    <div class="gift">🎊</div>
+    <button onclick="go(4)">OPEN</button>
+</section>
+
+<section class="screen" id="s4">
+    <div class="gift">🎁</div>
+    <button onclick="go(5)">OPEN</button>
+</section>
+
+<section class="screen" id="s5">
+    <div class="cake">🎂</div>
+    <button onclick="go(6)">OPEN</button>
+</section>
+
+<section class="screen final" id="s6">
+    <div style="font-size:75px">🎉</div>
+    <h1>HAPPY BIRTHDAY</h1>
+    <div class="name">UMAR!</div>
+    <div style="font-size:65px;margin-top:25px">
+        🎂 🎈 🎁
+    </div>
+</section>
+
+<script>
+function go(number) {
+    document.querySelectorAll('.screen').forEach(s=>{
+        s.classList.remove('active');
+    });
+
+    document.getElementById('s'+number).classList.add('active');
+
+    if(number === 6) celebrate();
+    else balloons();
+}
+
+function balloons() {
+    const colors=['#ff6b81','#ffd166','#70d6ff','#c77dff','#80ed99'];
+
+    for(let i=0;i<8;i++){
+        let b=document.createElement('div');
+        b.className='balloon';
+        b.style.background=colors[Math.floor(Math.random()*colors.length)];
+        b.style.left=Math.random()*100+'vw';
+        b.style.animationDuration=(5+Math.random()*4)+'s';
+        document.body.appendChild(b);
+        setTimeout(()=>b.remove(),10000);
+    }
+}
+
+function celebrate() {
+    const colors=['#ffd166','#ff6b81','#70d6ff','#c77dff','#80ed99'];
+
+    for(let i=0;i<180;i++){
+        let c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*100+'vw';
+        c.style.background=colors[Math.floor(Math.random()*colors.length)];
+        c.style.animationDuration=(3+Math.random()*4)+'s';
+        c.style.animationDelay=Math.random()*2+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),8000);
+    }
+
+    balloons();
+    setInterval(balloons,4000);
+}
+</script>
+
+</body>
+</html>
